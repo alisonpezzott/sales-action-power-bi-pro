@@ -1,0 +1,17 @@
+expression ReadCsv =
+		(tableName as text) as table =>
+		let
+			Content = File.Contents(Path & tableName & ".csv"),
+			Rows = Csv.Document(Content, [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+			Headers = Table.PromoteHeaders(Rows, [PromoteAllScalars = true])
+		in
+			Headers
+	lineageTag: 914347a0-33e4-41ce-8fcc-1c0be84dfa3b
+
+	annotation PBI_ResultType = Function
+
+expression Path = "C:\repos\sales-action\data\" meta [IsParameterQuery = true, IsParameterQueryRequired = false, Type = type text]
+	lineageTag: e9bd83da-e1f1-4446-86fb-223c73cd8c21
+
+	annotation PBI_ResultType = Text
+

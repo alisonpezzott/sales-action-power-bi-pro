@@ -1,0 +1,37 @@
+table DimMonth
+	lineageTag: 1a3948d2-1da9-42e2-81a0-142cf536cd76
+
+	column MonthStart
+		dataType: dateTime
+		isKey
+		formatString: dd/MM/yyyy
+		lineageTag: b7c5e86d-c37b-4294-ba67-737f1af55ced
+		summarizeBy: none
+		sourceColumn: MonthStart
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column YearMonth
+		dataType: string
+		lineageTag: f7c43654-9308-48c3-ba6b-b89fe8a0a723
+		summarizeBy: none
+		sourceColumn: YearMonth
+
+	column MonthLabel
+		dataType: string
+		lineageTag: ae0bc4af-5ff4-439c-82a2-fbfc329b86cc
+		summarizeBy: none
+		sourceColumn: MonthLabel
+		sortByColumn: MonthStart
+
+	partition DimMonth = m
+		mode: import
+		source =
+				let
+					Months = Table.Distinct(Table.SelectColumns(DimDate, {"MonthStart", "YearMonth"})),
+					Labeled = Table.AddColumn(Months, "MonthLabel", each Date.ToText([MonthStart], [Format = "MMMM yyyy", Culture = "pt-BR"]), type text)
+				in
+					Labeled
+
+	annotation PBI_ResultType = Table
+

@@ -1,0 +1,22 @@
+model Model
+	culture: pt-BR
+	defaultPowerBIDataSourceVersion: powerBI_V3
+	sourceQueryCulture: en-US
+	dataAccessOptions
+		legacyRedirects
+		returnErrorValuesAsNull
+
+annotation PBI_QueryOrder = ["DimDate","DimMonth","DimSalesperson","FactSales","FactTarget","ReadCsv","Path"]
+
+annotation __PBI_TimeIntelligenceEnabled = 0
+
+annotation PBI_ProTooling = ["DevMode"]
+
+ref table DimMonth
+ref table DimDate
+ref table DimSalesperson
+ref table FactSales
+ref table FactTarget
+
+ref cultureInfo pt-BR
+

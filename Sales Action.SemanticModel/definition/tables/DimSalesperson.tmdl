@@ -1,0 +1,33 @@
+table DimSalesperson
+	lineageTag: 0ffe0aab-e7d1-40a0-868b-265430fbce8b
+
+	column SalespersonID
+		dataType: string
+		isKey
+		lineageTag: 86bd86a9-2de5-4035-8bc9-4b92df932577
+		summarizeBy: none
+		sourceColumn: SalespersonID
+
+	column SalespersonName
+		dataType: string
+		lineageTag: 80b97090-614c-4702-9377-7d9da8f7213e
+		summarizeBy: none
+		sourceColumn: SalespersonName
+
+	column Region
+		dataType: string
+		lineageTag: b3a549d7-0791-4380-83ca-fd80880de1c4
+		summarizeBy: none
+		sourceColumn: Region
+
+	partition DimSalesperson = m
+		mode: import
+		source =
+				let
+					Source = ReadCsv("DimSalesperson"),
+					Typed = Table.TransformColumnTypes(Source, {{"SalespersonID", type text}, {"SalespersonName", type text}, {"Region", type text}})
+				in
+					Typed
+
+	annotation PBI_ResultType = Table
+

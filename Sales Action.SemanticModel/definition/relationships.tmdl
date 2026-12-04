@@ -1,0 +1,20 @@
+relationship 43973fe6-c3e1-4938-8046-fe2baea937be
+	fromColumn: DimDate.MonthStart
+	toColumn: DimMonth.MonthStart
+
+relationship db499e91-dda3-4d74-8b37-374c20971a2c
+	fromColumn: FactSales.DateKey
+	toColumn: DimDate.DateKey
+
+relationship 751f8dee-f915-483c-a031-2cc2d7525600
+	fromColumn: FactSales.SalespersonID
+	toColumn: DimSalesperson.SalespersonID
+
+relationship 9288cfc7-87e4-4cac-8cfb-93f8556c382e
+	fromColumn: FactTarget.MonthStart
+	toColumn: DimMonth.MonthStart
+
+relationship 13c45792-71df-4209-90a9-4e6120452bc6
+	fromColumn: FactTarget.SalespersonID
+	toColumn: DimSalesperson.SalespersonID
+

@@ -1,0 +1,78 @@
+table FactSales
+	lineageTag: ee05975a-36d2-4c70-9990-db0d002b9148
+
+	measure Revenue = SUM(FactSales[SalesAmount])
+		formatString: "R$" #,##0.00;-"R$" #,##0.00;"R$" 0.00
+		displayFolder: Performance
+		lineageTag: 7f96f41c-aaa2-47b7-8eb7-da36668b4c1e
+
+	measure 'Achievement %' = DIVIDE([Revenue], [Target])
+		formatString: 0.0%
+		displayFolder: Performance
+		lineageTag: d6a2c28c-047f-4f8d-9b15-34546e00120e
+
+	measure 'Gap to Target' = [Revenue] - [Target]
+		formatString: "+R$" #,##0.00;"-R$" #,##0.00;"R$" 0.00
+		displayFolder: Performance
+		lineageTag: 96bb4227-8ae1-471e-ad87-cb21dde9ccfc
+
+	measure 'Achievement Color' =
+			VAR Achievement = [Achievement %]
+			RETURN
+				IF(ISBLANK(Achievement), BLANK(), IF(Achievement < 1, "#B42318", "#185B50"))
+		isHidden
+		lineageTag: 76d2c6ad-4e24-496c-bd36-0379475e0b4b
+
+	measure 'Gap Color' =
+			VAR GapAmount = [Gap to Target]
+			RETURN
+				SWITCH(
+					TRUE(),
+					ISBLANK(GapAmount), BLANK(),
+					GapAmount < 0, "#B42318",
+					GapAmount > 0, "#185B50",
+					"#52665E"
+				)
+		isHidden
+		lineageTag: 9a149de4-5719-4c85-8906-42da7dfbe57a
+
+	column SalesID
+		dataType: string
+		isHidden
+		isKey
+		lineageTag: 1ee5b8e6-d303-4973-a938-2140994db0fb
+		summarizeBy: none
+		sourceColumn: SalesID
+
+	column DateKey
+		dataType: int64
+		isHidden
+		lineageTag: f7e5cc04-551d-4983-93ae-0424d93ac2ae
+		summarizeBy: none
+		sourceColumn: DateKey
+
+	column SalespersonID
+		dataType: string
+		isHidden
+		lineageTag: 209b9689-1cf5-4a08-901d-44595c1bd9ab
+		summarizeBy: none
+		sourceColumn: SalespersonID
+
+	column SalesAmount
+		dataType: decimal
+		isHidden
+		lineageTag: e75d3ff2-33e3-49fd-86cf-dd3876627bb1
+		summarizeBy: sum
+		sourceColumn: SalesAmount
+
+	partition FactSales = m
+		mode: import
+		source =
+				let
+					Source = ReadCsv("FactSales"),
+					Typed = Table.TransformColumnTypes(Source, {{"SalesID", type text}, {"DateKey", Int64.Type}, {"SalespersonID", type text}, {"SalesAmount", Currency.Type}}, "en-US")
+				in
+					Typed
+
+	annotation PBI_ResultType = Table
+

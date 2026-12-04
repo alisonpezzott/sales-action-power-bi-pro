@@ -1,0 +1,16 @@
+.env
+.env.local
+.venv/
+.vscode/
+**/.pbi/localSettings.json
+**/.pbi/cache.abf
+/app/node_modules/
+/app/dist/
+/app/rayfin/.temp/
+/app/rayfin/.rayfin/
+/app/rayfin/.deployments.json
+/app/rayfin/.deployments.json.lock
+/app/rayfin/.lockfile.json
+/app/rayfin/rayfin.yml
+/app/**/*.tsbuildinfo
+/app/**/.env.fabric-*

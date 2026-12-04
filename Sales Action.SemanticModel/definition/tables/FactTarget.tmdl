@@ -1,0 +1,43 @@
+table FactTarget
+	lineageTag: ebfcec9e-a7fe-4b64-8a98-ad56df1a64a4
+
+	measure Target = SUM(FactTarget[TargetAmount])
+		formatString: "R$" #,##0.00;-"R$" #,##0.00;"R$" 0.00
+		displayFolder: Performance
+		lineageTag: 0a37e7f9-7622-4201-abe1-0134662f865a
+
+	column SalespersonID
+		dataType: string
+		isHidden
+		lineageTag: 6781b965-7a06-41c7-96a0-69e78c6a5bd5
+		summarizeBy: none
+		sourceColumn: SalespersonID
+
+	column MonthStart
+		dataType: dateTime
+		isHidden
+		formatString: dd/MM/yyyy
+		lineageTag: fa880133-23ed-46d5-9403-f762513bcd57
+		summarizeBy: none
+		sourceColumn: MonthStart
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column TargetAmount
+		dataType: decimal
+		isHidden
+		lineageTag: c9ee7d49-2904-4306-b2df-25fd5e380860
+		summarizeBy: sum
+		sourceColumn: TargetAmount
+
+	partition FactTarget = m
+		mode: import
+		source =
+				let
+					Source = ReadCsv("FactTarget"),
+					Typed = Table.TransformColumnTypes(Source, {{"SalespersonID", type text}, {"MonthStart", type date}, {"TargetAmount", Currency.Type}}, "en-US")
+				in
+					Typed
+
+	annotation PBI_ResultType = Table
+
